@@ -42,9 +42,10 @@
     const status = calendar.querySelector('[data-calendar-status]');
     const previous = calendar.querySelector('[data-calendar-prev]');
     const next = calendar.querySelector('[data-calendar-next]');
-    const confirmedEvents = new Map([['2026-10-23','1기 진행 예정']]);
-    let viewYear = 2026;
-    let viewMonth = 9;
+    const confirmedEvents = new Map();
+    const seoulDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit' }).format(new Date());
+    let [viewYear, seoulMonth] = seoulDate.split('-').map(Number);
+    let viewMonth = seoulMonth - 1;
 
     const keyFor = (year, month, day) => `${year}-${String(month + 1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
 
@@ -82,7 +83,7 @@
       }
 
       grid.append(fragment);
-      status.textContent = activeLabel || '등록된 교육 일정이 없습니다.';
+      status.textContent = activeLabel || '교육 일정은 확정 후 안내합니다.';
     }
 
     function moveMonth(offset) {
