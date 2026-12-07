@@ -24,6 +24,7 @@ function doPost(e) {
     var c=courses[d.course], test=id.indexOf('TEST-')===0;
     var values=[new Date(),c[0]+' · 다음 기수 일정 확인',c[0]+' · 교육·실습 8시간 · '+c[1],courseText_(d.name,50),d.phone,courseText_(d.gender,20),courseText_(d.age,20),courseText_(d.region,80),courseText_(d.introduction,500),courseText_(d.sns_experience,20),courseText_(d.channel_url,300),'일정 안내 후 확인',courseText_(d.motivation,700),'동의합니다',test?'테스트 · 결제 없음':'미결제',id,d.course,test?'TEST':'신규','대기',courseText_(d.origin_page,160)];
     var row=sheet.getLastRow()+1;
+    sheet.getRange(row,5).setNumberFormat('@');
     sheet.getRange(row,1,1,20).setValues([values]);
     sheet.getRange(row,1).setNumberFormat('yyyy-mm-dd hh:mm:ss');
     SpreadsheetApp.flush();
