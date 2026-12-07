@@ -2,7 +2,7 @@
 const COURSE_SHEET_ID = '1sWG6cYRfiMtOyHen7HQKeW68dgxOi8X-zYiyn33ktzI';
 function courseJson_(value) { return ContentService.createTextOutput(JSON.stringify(value)).setMimeType(ContentService.MimeType.JSON); }
 function courseText_(v,n) { var s=String(v||'').trim().replace(/[\u0000-\u001f\u007f]/g,'').slice(0,n);return /^[=+@-]/.test(s)?"'"+s:s; }
-function doGet() { return courseJson_({ok:true,service:'matgamsa-course-intake',version:'20261207'}); }
+function doGet() { return courseJson_({ok:true,service:'matgamsa-course-intake',version:'20261207-phone-text'}); }
 function doPost(e) {
   var lock;
   try {
@@ -22,7 +22,7 @@ function doPost(e) {
     var found=sheet.getLastRow()>1?sheet.getRange(2,16,sheet.getLastRow()-1,1).createTextFinder(id).matchEntireCell(true).findNext():null;
     if(found)return courseJson_({ok:true,stored:true,replay:true,submissionId:id,rowNumber:found.getRow(),alertSent:sheet.getRange(found.getRow(),19).getValue()==='발송'});
     var c=courses[d.course], test=id.indexOf('TEST-')===0;
-    var values=[new Date(),c[0]+' · 다음 기수 일정 확인',c[0]+' · 교육·실습 8시간 · '+c[1],courseText_(d.name,50),d.phone,courseText_(d.gender,20),courseText_(d.age,20),courseText_(d.region,80),courseText_(d.introduction,500),courseText_(d.sns_experience,20),courseText_(d.channel_url,300),'일정 안내 후 확인',courseText_(d.motivation,700),'동의합니다',test?'테스트 · 결제 없음':'미결제',id,d.course,test?'TEST':'신규','대기',courseText_(d.origin_page,160)];
+    var values=[new Date(),c[0]+' · 다음 기수 일정 확인',c[0]+' · 교육·실습 8시간 · '+c[1],courseText_(d.name,50),"'"+d.phone,courseText_(d.gender,20),courseText_(d.age,20),courseText_(d.region,80),courseText_(d.introduction,500),courseText_(d.sns_experience,20),courseText_(d.channel_url,300),'일정 안내 후 확인',courseText_(d.motivation,700),'동의합니다',test?'테스트 · 결제 없음':'미결제',id,d.course,test?'TEST':'신규','대기',courseText_(d.origin_page,160)];
     var row=sheet.getLastRow()+1;
     sheet.getRange(row,5).setNumberFormat('@');
     sheet.getRange(row,1,1,20).setValues([values]);
