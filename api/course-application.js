@@ -103,7 +103,7 @@ export default async function handler(req, res) {
     origin_page: attribution(body.origin_page, 160),
   };
   if (!/^(TEST-)?EDU-[A-F0-9-]{36}$/.test(data.submission_id)) return json(res, 400, {ok:false,error:"invalid_submission_id"});
-  if (!COURSES.has(data.course) || !data.name || !/^01[016789]\\d{7,8}$/.test(data.phone) || !data.region || !data.privacy_consent || !["있음","없음"].includes(data.sns_experience) || body.website) return json(res,400,{ok:false,error:"invalid_fields"});
+  if (!COURSES.has(data.course) || !data.name || !/^01[016789]\d{7,8}$/.test(data.phone) || !data.region || !data.privacy_consent || !["있음","없음"].includes(data.sns_experience) || body.website) return json(res,400,{ok:false,error:"invalid_fields"});
 
   try {
     const controller = new AbortController();
