@@ -1,0 +1,97 @@
+/* Mobile scene ownership: media first, compact copy, unmistakable stage change. */
+.reel-frame{transform:translateX(45px) scale(.96);transition:opacity .25s,transform .45s cubic-bezier(.2,.7,.2,1),visibility .25s}
+.reel-frame.active{transform:none}
+.reel-visual{overflow:clip}
+.reel-labels li{padding:8px 12px;border-radius:6px;transition:background .25s,color .25s}
+.reel-labels li.active{background:#ef3976;color:#fff}
+.live-reel .reel-labels li.active{background:#087c69;color:#fff}
+.screen-step{transform:translateX(45px);transition:opacity .25s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.screen-step.active{transform:none}
+.story-nav button[aria-current=step]{background:#f53178;color:white;border-radius:6px}
+@media(max-width:768px){
+ .reel-pin{padding:10px 0 70px;min-height:640px;justify-content:flex-start}
+ .reel-top{padding-bottom:8px}
+ .reel-layout{padding:10px 0 5px;gap:8px;justify-content:flex-start;flex:none}
+ .reel-visual{height:min(60svh,510px);min-height:0;max-height:none}
+ .reel-phone{width:auto;aspect-ratio:.55;height:calc(100% - 18px);max-height:none;border-radius:32px}
+ .reel-frame figcaption{font-size:9px;padding-top:5px}
+ .reel-screen{border-radius:26px}
+ .reel-step{display:none}
+ .reel-copy h2{font-size:25px;line-height:1.18}
+ .reel-copy p,.reel-copy .text-action{display:none}
+ .reel-progress{margin-top:8px}
+ .reel-labels{padding-top:5px;font-size:12px;gap:4px}
+ .reel-labels li{padding:7px 9px}
+ .app-bar{font-size:13px;padding:10px 12px}
+ .app-bar>span{font-size:10px}
+ .plan-thumb{height:85px}
+ .reel-chat{font-size:12px;padding:10px;margin:10px}
+ .reel-chat b{font-size:20px}
+ .reel-chat small{font-size:9px}
+ .reel-chat ol{font-size:11px;margin-top:9px}
+ .reel-chat li{padding-block:2px}
+ .reel-caption{font-size:14px;padding:11px 8px}
+ .reel-track{height:26px}
+ .app-note{font-size:9px}
+ .post-copy{padding:12px}
+ .post-copy b{font-size:16px}
+ .post-copy p{font-size:11px}
+ .post-copy>span,.post-copy small{font-size:9px}
+ .phone-status{font-size:9px}
+ .offer-sheet{padding:14px 12px}
+ .offer-sheet h3{font-size:21px}
+ .offer-sheet small,.offer-sheet p{font-size:9px}
+ .offer-sheet>div{font-size:9px;padding-top:11px}
+ .offer-sheet>div b{font-size:10px}
+ .order-scene{padding:15px}
+ .parcel-shape{width:65px;height:55px;margin:10px auto 18px}
+ .order-scene h3{font-size:23px}
+ .order-path p{font-size:12px;padding:12px 0}
+ .order-scene>small{font-size:9px}
+ .receipt{padding:23px 16px}
+ .receipt h3{font-size:28px}
+ .receipt>p{font-size:16px}
+ .receipt>strong{font-size:25px}
+ .receipt>div b{font-size:13px}
+ .receipt>small,.receipt>div small{font-size:10px}
+ .phone-single .device{width:min(285px,76vw)}
+ .phone-stage{padding:6px 0;margin-top:0}
+ .phone-story{height:270svh}
+ .story-pin{height:100svh;min-height:640px;padding:10px 0 90px;justify-content:flex-start;max-height:none}
+ .story-pin.wrap{padding-inline:20px}
+ .story-heading h2,.story-heading>p,.story-heading .eyebrow{display:none}
+ .story-heading:after{content:'스크롤하면 다음 단계로';font-size:11px;color:#62676c;display:block;margin-bottom:8px}
+ .story-body{display:flex;flex-direction:column;gap:8px;margin-top:0}
+ .story-device .device{width:auto;height:min(60svh,510px);aspect-ratio:.512;border-radius:32px}
+ .story-device .device-inner{border-radius:26px}
+ .story-device .device-title{font-size:13px;padding:10px 12px}
+ .story-device .device-caption{font-size:11px;padding:12px 12px 45px}
+ .story-device .device-caption strong{font-size:15px}
+ .story-device .device-foot{font-size:10px;padding:10px 12px}
+ .story-device .device-list{padding:12px;gap:10px}
+ .story-device .device-list div{font-size:12px;padding:11px}
+ .story-device .device-list b{font-size:11px}
+ .story-device .device-comments{display:none}
+ .story-copy{min-height:0;text-align:center}
+ .story-copy h3{font-size:24px;line-height:1.2;margin:6px 0}
+ .story-copy p{display:none}
+ .story-copy .step-label{font-size:12px;color:#087c69}
+ .story-nav{margin-top:8px;width:100%}
+ .story-nav button{font-size:12px;min-height:42px;padding:9px 4px}
+ .story-note{display:none}
+}
+@media(max-width:768px) and (max-height:740px){
+ .reel-visual{height:410px}
+ .reel-phone{aspect-ratio:.56}
+ .reel-copy h2{font-size:23px}
+ .reel-layout{gap:6px}
+ .reel-pin{min-height:640px;padding-bottom:64px}
+ .story-device .device{height:400px}
+ .story-copy h3{font-size:22px}
+ .story-pin{min-height:640px}
+}
+@media(prefers-reduced-motion:reduce){
+ .reel-pin,.story-pin{height:auto;min-height:0;padding-block:30px}
+ .reel-layout{flex:auto}.reel-copy p,.reel-copy .text-action,.story-copy p{display:block}
+ .reel-step{display:block}.reel-frame,.screen-step{transition:none;transform:none}
+}

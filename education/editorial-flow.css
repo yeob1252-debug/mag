@@ -1,0 +1,37 @@
+/* R14: the footage owns its space; process belongs in the editorial column. */
+.proof-intro{padding-block:80px 44px}
+.proof-intro>p{font-size:18px;font-weight:700;margin-bottom:18px;color:#56616a}
+.proof-intro h2{font-size:clamp(34px,4.2vw,58px);line-height:1.14;letter-spacing:-.045em}
+.proof-intro em{color:#087f70;font-style:normal}
+.editorial-notes{margin-top:30px;max-width:420px}
+.editorial-notes>span{font-size:13px;letter-spacing:.04em;font-weight:700;color:#66716c}
+.editorial-notes ol{list-style:decimal-leading-zero;padding:0 0 0 28px;margin:12px 0 0}
+.editorial-notes li{padding:10px 0 10px 6px;border-bottom:1px solid #d9dedf;font-size:17px;color:#202428;line-height:1.5}
+.editorial-notes li::marker{font-size:12px;color:var(--scene-color);font-weight:700}
+.transform-story .continuous-film{inset:0;background:transparent;overflow:visible;border-radius:22px;transform:none!important;opacity:1}
+.transform-story .continuous-film video{display:block;width:100%;height:calc(100% - 30px);object-fit:contain;border-radius:18px}
+.transform-story .film-label{position:static;display:block;left:auto;right:auto;bottom:auto;padding:8px 0 0;background:transparent;color:#56616a;font-size:12px;text-align:center}
+.food-story[data-stage="2"] .continuous-film,.live-story[data-stage="1"] .continuous-film{opacity:0}
+.transform-story[data-stage="3"] .continuous-film{opacity:1;transform:none}
+.transform-story .destination-layer{inset:0;background:transparent;box-shadow:none;border-radius:18px}
+.transform-story .destination-layer img{width:100%;height:calc(100% - 30px);object-fit:contain;background:transparent}
+.transform-story .destination-layer figcaption{background:transparent;padding:7px 0;font-size:12px}
+.whybe-proof__photo,.whybe-proof__fact,.whybe-proof__text,.whybe-proof__lesson,.whybe-proof__links{transition:opacity .4s,transform .5s}
+.whybe-proof__copy h2{transition:transform .5s;transform-origin:left center}
+.whybe-proof.is-scroll[data-proof-phase="headline"] .is-current .whybe-proof__copy h2{transform:scale(1.045)}
+.whybe-proof.is-scroll[data-proof-phase="headline"] .is-current .whybe-proof__photo{opacity:.24;transform:translateY(18px)}
+.whybe-proof.is-scroll[data-proof-phase="headline"] .is-current :is(.whybe-proof__fact,.whybe-proof__text,.whybe-proof__lesson,.whybe-proof__links){opacity:0;visibility:hidden;transform:translateY(16px)}
+.whybe-proof.is-scroll[data-proof-phase="detail"] .is-current .whybe-proof__photo{opacity:1;transform:none}
+.whybe-proof.is-scroll[data-proof-phase="detail"] .is-current :is(.whybe-proof__fact,.whybe-proof__text,.whybe-proof__lesson,.whybe-proof__links){opacity:1;visibility:visible;transform:none}
+@media(max-width:768px){
+ .proof-intro{padding-block:58px 32px}.proof-intro>p{font-size:16px;margin-bottom:14px}.proof-intro h2{font-size:32px}
+ .editorial-notes{display:none}
+ .transform-story .story-words p{display:block;font-size:15px;line-height:1.5;margin-top:10px;max-width:340px}
+ .transform-story .story-words{min-height:0}
+ .transform-story .story-composition{gap:12px}
+ .transform-story .continuous-film video{border-radius:15px}
+ .whybe-proof.is-scroll[data-proof-phase="headline"] .is-current .whybe-proof__copy h2{transform:scale(1.025)}
+}
+@media(prefers-reduced-motion:reduce){
+ .whybe-proof__photo,.whybe-proof__copy h2,.whybe-proof__fact,.whybe-proof__text,.whybe-proof__lesson,.whybe-proof__links{opacity:1!important;visibility:visible!important;transform:none!important}
+}

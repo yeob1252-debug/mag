@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    {"source":"/creator-course-application.html","destination":"/application.html?course=matganda","permanent":false}
+  ],
   "rewrites": [
     {"source":"/data/:path*","destination":"/__private_not_found__"},
     {"source":"/tools/:path*","destination":"/__private_not_found__"},

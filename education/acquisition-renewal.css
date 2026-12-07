@@ -1,0 +1,75 @@
+/* R12: ad promise -> real footage -> offline practice -> evidence -> informed signup. */
+body{word-break:keep-all;overflow-wrap:break-word}
+/* Readable even when embedded browsers suspend IntersectionObserver. */
+.motion-ready [data-reveal]{opacity:1;transform:none}
+.motion-ready [data-reveal].seen{animation:r12-arrive .6s both}
+@keyframes r12-arrive{from{transform:translateY(18px)}to{transform:none}}
+.course-page{--course-accent:#e52e6d}.live-detail{--course-accent:#087c69}
+.course-page em{color:var(--course-accent);font-style:normal}
+.course-page .button.pink{background:var(--course-accent)}
+.course-page .hero{padding-block:48px 64px;background:linear-gradient(140deg,#fff,#fff3f7)}
+.live-detail .hero{background:linear-gradient(140deg,#fff,#edf7f2)}
+.course-page .hero h1{font-size:clamp(40px,5vw,72px);line-height:1.06;letter-spacing:-.055em}
+.course-page .hero-grid{grid-template-columns:1.05fr 1fr;gap:48px}
+.course-hero-film{position:relative;max-width:420px;width:100%;justify-self:center;overflow:hidden;border-radius:28px;background:#17191b;box-shadow:0 25px 65px #19262425}
+.course-hero-film video{display:block;width:100%;height:min(68svh,640px);object-fit:cover}
+.course-hero-film figcaption{padding:12px 16px;background:#17191b;color:#fff;font-size:13px;line-height:1.5}
+.course-facts{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.course-facts span{background:#fff;border:1px solid #d9dedf;border-radius:999px;padding:9px 14px;font-size:15px;font-weight:700}
+.course-page .story-sticky{padding-bottom:100px}
+.course-page .story-heading{margin:0;align-items:center}
+.course-page .story-heading:after{display:none}
+.course-page .story-object video{width:100%}
+.course-page .story-bottom .action{background:var(--course-accent);color:white}
+.course-page .scene-income p,.course-page .note{font-size:15px;line-height:1.7}
+.practice-day h2,.practice-follow h2{font-size:clamp(32px,4vw,54px);line-height:1.12;letter-spacing:-.045em}
+.practice-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;margin-top:40px;align-items:start}
+.practice-proof{position:sticky;top:32px}
+.practice-proof img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.practice-proof figcaption{font-size:13px;color:#56616a;margin:14px 0 24px}
+.practice-schedule{list-style:none;padding:0;margin:0}
+.practice-schedule li{padding:24px 0 28px 24px;border-left:3px solid #e4e8e9;position:relative}
+.practice-schedule li:before{content:"";position:absolute;left:-7px;top:31px;width:11px;height:11px;background:var(--course-accent);border-radius:50%}
+.practice-schedule span{color:var(--course-accent);font-size:17px;font-weight:800}
+.practice-schedule h3{font-size:25px;margin:9px 0}.practice-schedule p{font-size:17px;color:#56616a;line-height:1.65}
+.practice-follow{padding:90px 0;background:#eef5f2}
+.practice-follow em{color:#087c69;font-style:normal}
+.follow-track{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:40px 0 28px}
+.follow-track article{border-top:2px solid #b5d4ca;padding-top:24px}
+.follow-track b{color:#087c69;font-size:22px}.follow-track h3{font-size:25px;margin:12px 0}.follow-track p{font-size:17px;line-height:1.7;color:#45534f}
+.course-page .portfolio{gap:48px}.course-page .records p{font-size:17px;line-height:1.7}
+.course-page .facts dd{font-size:17px;line-height:1.65}
+.course-page .proof-strip figcaption{font-size:15px}
+.course-page .sticky-apply{z-index:20}
+.hero-type .hero-intro{max-width:650px}
+@media(max-width:768px){
+ .hero-type .hero-intro{font-size:16px;max-width:320px;line-height:1.5}
+ .hero-canvas{top:230px}.hero-pin{min-height:650px}
+ .hero-scene figcaption b{font-size:31px}
+ .course-page .hero{padding:30px 0 40px}
+ .course-page .hero-grid{grid-template-columns:1fr;gap:28px}
+ .course-page .hero h1{font-size:clamp(38px,10vw,54px)}
+ .course-page .hero .intro{font-size:17px;margin-top:18px;line-height:1.6}
+ .course-page .hero .actions{display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;margin-top:18px}
+ .course-page .hero .actions .button{padding:13px 16px;font-size:15px;min-height:50px;width:auto}
+ .course-facts{gap:7px;margin:20px 0}.course-facts span{font-size:14px;padding:8px 11px}
+ .course-hero-film{max-width:100%;border-radius:20px}
+ .course-hero-film video{height:min(68svh,580px);min-height:360px}
+ .course-page .story-sticky{padding:16px 20px 92px;min-height:640px}
+ .course-page .story-heading{font-size:13px}
+ .course-page .story-words h2{font-size:29px}
+ .course-page .story-bottom{margin-top:8px}
+ .course-page .story-bottom .action{font-size:15px;min-height:50px}
+ .practice-layout{grid-template-columns:1fr;gap:24px;margin-top:28px}
+ .practice-proof{position:relative;top:auto}
+ .practice-schedule li{padding:20px 0 24px 20px}
+ .practice-schedule h3{font-size:23px}
+ .practice-follow{padding:64px 0}
+ .follow-track{grid-template-columns:1fr;gap:24px;margin:28px 0}
+ .course-page .portfolio{gap:28px}
+}
+@media(prefers-reduced-motion:reduce){
+ .course-page .story-sticky{height:auto;min-height:0;padding-bottom:35px}
+ .course-page .story-words article{display:block;margin:20px 0}
+ .practice-schedule li{opacity:1!important;transform:none!important}
+}

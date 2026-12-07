@@ -1,0 +1,79 @@
+/* R11: readable supporting copy and consistent vertical rhythm. */
+.price-context{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:28px;margin-bottom:10px}
+.price-context>span{font-size:17px;line-height:1.5;color:#535c61;font-weight:500}
+.price-context>b{font-size:15px;color:#b91d55;background:#fff0f5;padding:6px 12px;border-radius:6px;font-weight:750}
+.course-final-grid article:nth-child(2) .price-context>b{background:#e5f4ee;color:#08705e}
+.cinematic .course-final-grid{align-items:stretch;gap:40px}
+.cinematic .course-final-grid article{display:flex;flex-direction:column;position:relative;min-width:0;padding-top:28px}
+.cinematic .course-final-grid .course-number{font-size:34px;line-height:1;right:0;top:30px;color:#697075}
+.cinematic .course-final-grid .kicker{padding-right:45px;min-height:44px;font-size:14px;line-height:1.5}
+.cinematic .course-final-grid h3{font-size:34px;line-height:1.2;min-height:82px;padding-right:10px}
+.cinematic .course-final-grid article>p:not(.kicker){font-size:17px;line-height:1.65}
+.cinematic .course-final-grid article>p:not(.kicker):not(.course-format){min-height:57px}
+.cinematic .course-final-grid .price{font-size:56px;line-height:1.05;margin:0;letter-spacing:-.045em}
+.cinematic .course-final-grid .price span{font-size:17px;letter-spacing:0;line-height:1.5}
+.cinematic .course-final-grid .course-format{margin:18px 0 26px;color:#454e53}
+.cinematic .course-final-grid .course-button{margin-top:auto}
+.cinematic .course-button,.cinematic .secondary-apply{font-size:17px;font-weight:700;text-align:center;line-height:1.45;padding:16px 20px}
+.cinematic .schedule-note{font-size:16px;line-height:1.8;color:#454e53;max-width:960px;margin-top:30px}
+.cinematic .home-faq{gap:48px;padding-top:24px}
+.cinematic .home-faq summary{font-size:18px;font-weight:700;line-height:1.5;min-height:62px;padding-block:18px}
+.cinematic .home-faq details p{font-size:16px;line-height:1.8;color:#454e53;padding-bottom:20px}
+.cinematic .education-field p:not(.kicker){font-size:17px;line-height:1.8;color:#454e53}
+.cinematic .support span{font-size:16px;line-height:1.6;color:#454e53}
+.cinematic .support>a{gap:24px;align-items:center}
+.cinematic .site-footer{align-items:start;gap:28px}
+.cinematic .site-footer p,.cinematic .site-footer a:not(.brand){font-size:15px;line-height:1.7}
+.cinematic .site-footer small{font-size:13px;line-height:1.6}
+.cinematic .source-label,.cinematic .film-label,.cinematic .destination-layer figcaption{font-size:13px;line-height:1.4}
+.cinematic .destination-layer img{height:calc(100% - 56px)}
+.cinematic .destination-layer figcaption{padding:9px 12px;min-height:56px;display:flex;align-items:center;justify-content:center}
+.cinematic .award-photo figcaption{font-size:14px;line-height:1.7;color:#454e53}
+.cinematic .authority-facts>div>span{font-size:14px;line-height:1.5}
+.cinematic .plan-layer>span,.cinematic .edit-layer>span,.cinematic .income-layer>span,.cinematic .operations-layer>span{font-size:14px;line-height:1.5}
+.cinematic .plan-layer p,.cinematic .edit-layer p,.cinematic .income-layer small{font-size:14px;line-height:1.65}
+.cinematic .story-heading{font-size:14px;line-height:1.5}
+.cinematic .story-bottom ol{font-size:15px;line-height:1.5}
+.cinematic .story-bottom .action{font-size:16px}
+.course-page .note,.course-page .story-note,.course-page .phone-label,.course-page .proof-strip figcaption{font-size:14px!important;line-height:1.7;color:#454e53}
+.course-page .facts dt{font-size:15px}.course-page .facts dd{font-size:16px;line-height:1.7}
+.course-page .records p,.course-page .steps p,.course-page .faq details p{font-size:16px;line-height:1.75}
+.course-page .faq summary{font-size:18px;line-height:1.5;min-height:60px}
+.course-page .sticky-apply small{font-size:13px}
+.course-page .offer .price{margin-top:8px}
+@media(max-width:768px){
+ .cinematic .hero-type .eyebrow{font-size:14px}
+ .cinematic .hero-intro{font-size:16px}
+ .cinematic .hero-actions .action{font-size:15px;min-height:56px;padding-inline:12px}
+ .cinematic .hero-scene figcaption span{font-size:14px}
+ .cinematic .source-label{font-size:12px}
+ .cinematic .authority-heading .eyebrow,.cinematic .education-field .kicker{font-size:14px;line-height:1.6}
+ .cinematic .authority-facts{gap:28px 16px}.cinematic .authority-facts strong{font-size:32px}
+ .cinematic .story-composition{gap:12px}
+ .cinematic .story-words h2{font-size:29px}
+ .cinematic .story-words{min-height:80px}
+ .cinematic .plan-layer{max-width:260px}
+ .cinematic .film-label{padding:7px 9px}
+ .cinematic .income-layer{padding:22px}
+ .cinematic .income-layer b{font-size:25px;line-height:1.25}
+ .cinematic .course-final-grid{gap:35px}
+ .cinematic .course-final-grid h3{font-size:30px;min-height:0}
+ .cinematic .course-final-grid .kicker{min-height:0;margin-bottom:18px}
+ .cinematic .course-final-grid article>p:not(.kicker):not(.course-format){min-height:0}
+ .cinematic .course-final-grid article>p:not(.kicker){margin-top:16px}
+ .cinematic .course-final-grid .price{font-size:50px}
+ .cinematic .price-context{margin-top:25px}
+ .cinematic .course-final-grid .course-format{margin:16px 0 24px}
+ .cinematic .course-button,.cinematic .secondary-apply{font-size:16px}
+ .cinematic .home-faq{padding-top:0}.cinematic .home-faq h2{margin-bottom:24px}
+ .cinematic .support>a{padding:20px}.cinematic .support b{font-size:21px}
+ .cinematic .site-footer{padding-bottom:40px}.cinematic .site-footer>div{display:flex;flex-wrap:wrap;gap:10px}
+ .course-page .note{font-size:14px!important}
+ .course-page .offer .price{font-size:48px}
+}
+@media(max-width:768px) and (max-height:740px){
+ .cinematic .story-words h2{font-size:27px}
+ .cinematic .story-words{min-height:76px}
+ .cinematic .story-object{min-height:240px}
+ .cinematic .income-layer small{margin-top:13px}
+}
