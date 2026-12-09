@@ -12,12 +12,27 @@ function section(type){const d=channels[type],s=document.createElement('section'
 s.innerHTML='<div class="channel-proof__layout"><div class="channel-proof__copy"><p class="channel-proof__brand">'+d.brand+' · 실제 운영 채널</p><h2>'+d.headline+'<strong class="channel-proof__count">'+d.count+'</strong></h2><p>'+d.text+'</p><nav class="channel-proof__links" aria-label="'+d.brand+' 공식 SNS">'+['Instagram','YouTube','TikTok'].map((name,i)=>'<a href="'+d.links[i]+'" target="_blank" rel="noopener noreferrer" aria-label="'+d.brand+' '+name+' 새 탭">'+icon(name)+name+'</a>').join('')+'</nav><a class="channel-proof__source" href="'+d.source+'" target="_blank" rel="noopener noreferrer">대표 영상 원본 보기 '+icon('YouTube')+'</a><small class="channel-proof__note">'+d.note+'</small></div><figure class="channel-proof__media">'+(type==='food'?youtube():liveMedia)+'<figcaption><a href="'+d.source+'" target="_blank" rel="noopener noreferrer">'+d.title+'</a></figcaption></figure></div>';return s}
 const isHome=document.body.classList.contains('cinematic'),isLive=location.pathname.includes('live-course');
 const anchor=document.querySelector('.proof-intro')||document.querySelector('[data-whybe-proof]');
-if(anchor){(isHome?['food','live']:[isLive?'live':'food']).forEach(type=>anchor.before(section(type)))}
+if(anchor){(isHome?['food','live']:[isLive?'live':'food']).forEach(type=>{
+ const story=isHome?document.querySelector('.'+type+'-story'):null;
+ const disclosure=story?.nextElementSibling;
+ if(disclosure?.classList.contains('story-disclosure'))disclosure.after(section(type));
+ else anchor.before(section(type));
+})}
 // Replace unrelated food footage with the verified Matgamsa channel video.
 document.querySelectorAll('.food-story video,.course-hero-film video').forEach(v=>{if(!v.querySelector('source[src*="jogane"]'))return;const holder=document.createElement('div');holder.innerHTML=youtube();v.replaceWith(holder.firstElementChild)});
 document.querySelectorAll('.food-story .film-label').forEach(e=>e.textContent='맛집감별사 실제 채널 영상 · 운영자 사례');
 if(!isLive)document.querySelectorAll('.course-hero-film figcaption').forEach(e=>e.textContent='맛집감별사 실제 영상 · 수강생 결과물 아님');
 document.querySelectorAll('.food-story .destination-layer').forEach(e=>{e.innerHTML='<a href="'+channels.food.source+'" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/'+foodVideo+'/hqdefault.jpg" alt="맛집감별사 편의점 오뎅 영상의 실제 YouTube 썸네일" loading="lazy"></a><figcaption>맛집감별사 실제 게시 영상 · 눌러서 원본 보기</figcaption>'});
+// One device language across the story, real-channel proof and course hero.
+// Keep native players/links intact; the frame never blocks playback controls.
+document.querySelectorAll('.continuous-film,.channel-proof__media,.course-hero-film,.destination-layer').forEach(holder=>{
+ const media=[...holder.children].find(el=>el.matches('video,iframe,img,a'));
+ if(!media)return;
+ const shell=document.createElement('div');shell.className='device-shell';
+ const screen=document.createElement('div');screen.className='device-screen';
+ const hardware=document.createElement('span');hardware.className='device-hardware';hardware.setAttribute('aria-hidden','true');
+ holder.insertBefore(shell,media);shell.append(screen,hardware);screen.append(media);
+});
 const roots=[...document.querySelectorAll('.channel-proof')],frames=[...document.querySelectorAll('[data-channel-youtube]')],videos=[...document.querySelectorAll('[data-channel-native]')];
 function load(f,autoplay){if(f.src)return;f.src='https://www.youtube-nocookie.com/embed/'+foodVideo+'?enablejsapi=1&playsinline=1&rel=0&mute=1&autoplay='+(autoplay?1:0)+'&origin='+encodeURIComponent(location.origin)}
 // The player can become ready after the scroll observer fires. Replay the visible
@@ -34,7 +49,7 @@ frames.forEach(f=>f.addEventListener('load',attachPlayers));
 let pending=false;addEventListener('scroll',()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;syncPlayers()})},{passive:true});
 const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');reveal.unobserve(e.target)}}),{threshold:.12});
 roots.forEach(r=>{r.classList.add('is-enhanced');reveal.observe(r)});
-const deepLink=roots.find(r=>'#'+r.id===location.hash);
+const deepLink=[...roots,...document.querySelectorAll('[data-story]')].find(r=>'#'+r.id===location.hash);
 if(deepLink)requestAnimationFrame(()=>deepLink.scrollIntoView({behavior:'instant',block:'start'}));
 document.addEventListener('visibilitychange',()=>{syncPlayers();if(document.hidden)videos.forEach(v=>v.pause())});
 })();
