@@ -33,23 +33,44 @@ document.querySelectorAll('.continuous-film,.channel-proof__media,.course-hero-f
  const hardware=document.createElement('span');hardware.className='device-hardware';hardware.setAttribute('aria-hidden','true');
  holder.insertBefore(shell,media);shell.append(screen,hardware);screen.append(media);
 });
+// Keep one full player per course. Channel evidence stays visible without replaying it.
+document.querySelectorAll('.channel-proof__media').forEach(el=>el.remove());
+document.querySelectorAll('.channel-proof').forEach(el=>el.classList.add('channel-proof--compact'));
 const roots=[...document.querySelectorAll('.channel-proof')],frames=[...document.querySelectorAll('[data-channel-youtube]')],videos=[...document.querySelectorAll('[data-channel-native]')];
+frames.forEach(f=>{
+ const cover=document.createElement('a');cover.className='video-preview';
+ cover.href=channels.food.source;cover.target='_blank';cover.rel='noopener noreferrer';
+ cover.setAttribute('aria-label','맛집감별사 실제 영상 원본 보기');
+ cover.innerHTML='<img src="https://i.ytimg.com/vi/'+foodVideo+'/hqdefault.jpg" alt="맛집감별사 실제 영상 미리보기"><span>실제 영상 · 원본 보기</span>';
+ f.parentElement.append(cover);
+});
 function load(f,autoplay){if(f.src)return;f.src='https://www.youtube-nocookie.com/embed/'+foodVideo+'?enablejsapi=1&playsinline=1&rel=0&mute=1&autoplay='+(autoplay?1:0)+'&origin='+encodeURIComponent(location.origin)}
 // The player can become ready after the scroll observer fires. Replay the visible
 // state on YouTube's ready signal instead of treating iframe load as video-ready.
 const players=new Map(),attaching=new WeakSet();
 function syncPlayers(){players.forEach((p,f)=>{const r=f.getBoundingClientRect(),story=f.closest('.food-story');const active=!reduce.matches&&!document.hidden&&r.bottom>innerHeight*.15&&r.top<innerHeight*.85&&(!story||story.dataset.stage!=='2');if(active){p.mute();p.playVideo()}else p.pauseVideo()})}
-function attachPlayers(){frames.forEach(f=>{if(f.src&&!attaching.has(f)&&window.YT?.Player){attaching.add(f);new YT.Player(f,{events:{onReady:e=>{players.set(f,e.target);syncPlayers()}}})}})}
+function attachPlayers(){frames.forEach(f=>{if(f.src&&!attaching.has(f)&&window.YT?.Player){attaching.add(f);new YT.Player(f,{events:{onReady:e=>{players.set(f,e.target);f.parentElement.querySelector('.video-preview')?.remove();syncPlayers()},onStateChange:e=>{if(e.data===1)f.parentElement.querySelector('.video-preview')?.remove()}}})}})}
 const previousReady=window.onYouTubeIframeAPIReady;
 window.onYouTubeIframeAPIReady=()=>{previousReady?.();attachPlayers()};
 const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';document.head.append(api);
-const mediaObserver=new IntersectionObserver(entries=>entries.forEach(e=>{const el=e.target,on=e.isIntersecting&&!document.hidden;if(el.tagName==='IFRAME'){if(on)load(el,!reduce.matches);syncPlayers()}else if(on&&!reduce.matches){el.play().catch(()=>{})}else el.pause()}),{threshold:.25});
+const mediaObserver=new IntersectionObserver(entries=>entries.forEach(e=>{const el=e.target,on=e.isIntersecting&&!document.hidden;if(el.tagName==='IFRAME'){if(on)load(el,!reduce.matches);syncPlayers()}else if(on&&!reduce.matches){el.play().catch(()=>{})}else el.pause()}),{rootMargin:'600px 0px',threshold:0});
 [...frames,...videos].forEach(e=>mediaObserver.observe(e));
 frames.forEach(f=>f.addEventListener('load',attachPlayers));
 let pending=false;addEventListener('scroll',()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;syncPlayers()})},{passive:true});
 const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');reveal.unobserve(e.target)}}),{threshold:.12});
-roots.forEach(r=>{r.classList.add('is-enhanced');reveal.observe(r)});
+roots.forEach(r=>r.classList.add('is-visible'));
 const deepLink=[...roots,...document.querySelectorAll('[data-story]')].find(r=>'#'+r.id===location.hash);
 if(deepLink)requestAnimationFrame(()=>deepLink.scrollIntoView({behavior:'instant',block:'start'}));
 document.addEventListener('visibilitychange',()=>{syncPlayers();if(document.hidden)videos.forEach(v=>v.pause())});
+// The pinned story already has its own CTA: never stack the fixed signup bar on it.
+const applyBar=document.querySelector('.sticky-apply');
+function syncApplyBar(){
+ if(!applyBar)return;
+ const inStory=[...document.querySelectorAll('[data-story]')].some(el=>{
+  const r=el.getBoundingClientRect();return r.top<innerHeight*.25&&r.bottom>innerHeight*.5;
+ });
+ applyBar.classList.toggle('is-story-hidden',inStory);applyBar.inert=inStory;
+}
+addEventListener('scroll',syncApplyBar,{passive:true});addEventListener('resize',syncApplyBar);
+syncApplyBar();
 })();
