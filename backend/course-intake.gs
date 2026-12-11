@@ -15,13 +15,14 @@ function doPost(e) {
     lock=LockService.getScriptLock();lock.waitLock(10000);
     var sheet=SpreadsheetApp.openById(COURSE_SHEET_ID).getSheetByName('Form Responses 1');
     if(!sheet)throw Error('sheet_missing');
+    if(sheet.getMaxColumns()<24)sheet.insertColumnsAfter(sheet.getMaxColumns(),24-sheet.getMaxColumns());
     var extra=['접수번호','과정코드','처리상태','알림상태','유입페이지'];
     var previous=sheet.getRange(1,16,1,5).getValues()[0];
     for(var i=0;i<5;i++){if(previous[i]&&previous[i]!==extra[i])throw Error('header_conflict');}
     sheet.getRange(1,16,1,5).setValues([extra]);
     var added=['교육일','기수키','예약번호','접수순번'];
     var old=sheet.getRange(1,21,1,4).getValues()[0];
-    added.forEach(function(h,i){if(old[i]&&old[i]!==h)throw Error('reservation_header_conflict');});
+    added.forEach(function(h,i){if(old[i]&&old[i]!==h&&old[i]!=='Column '+(21+i))throw Error('reservation_header_conflict');});
     sheet.getRange(1,21,1,4).setValues([added]);
     var date=d.course==='live'?'2026-12-22':'2026-12-21', cohort=d.course+'-'+date;
     var test=id.indexOf('TEST-')===0;
