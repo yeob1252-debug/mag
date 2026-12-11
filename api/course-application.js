@@ -116,8 +116,8 @@ export default async function handler(req, res) {
     });
     clearTimeout(timeout);
     const result = await response.json();
-    if (!response.ok || !result.ok || !result.stored || result.submissionId !== data.submission_id || !result.rowNumber) throw new Error("sheet_or_alert_ack_failed");
-    return json(res, 200, { ok: true, stored: true, alertSent: Boolean(result.alertSent), submissionId: result.submissionId, replay: Boolean(result.replay), rowNumber: result.rowNumber });
+    if (!response.ok || !result.ok || !result.stored || result.submissionId !== data.submission_id || !result.rowNumber || !result.reservationNumber) throw new Error("sheet_or_alert_ack_failed");
+    return json(res, 200, { ok: true, stored: true, alertSent: Boolean(result.alertSent), submissionId: result.submissionId, replay: Boolean(result.replay), reservationNumber: result.reservationNumber, reservationStatus: result.reservationStatus, courseDate: result.courseDate });
   } catch (_) {
     return json(res, 502, { ok: false, error: "sheet_unavailable" });
   }
