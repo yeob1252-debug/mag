@@ -110,6 +110,11 @@ export default async function handler(req, res) {
     channel_url: text(body.channel_url, 300), motivation: text(body.motivation, 700),
     privacy_consent: body.privacy_consent === true,
     origin_page: attribution(body.origin_page, 1200),
+    funnel: body.funnel && /^FV-[a-f0-9-]{36}$/i.test(body.funnel.session_id||'') ? {
+      session_id:body.funnel.session_id, started_at:Number(body.funnel.started_at),
+      test:body.funnel.test===true || String(body.submission_id||'').startsWith('TEST-'),
+      ...Object.fromEntries(['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].filter(k=>/^[a-zA-Z0-9_.-]{1,100}$/.test(body.funnel[k]||'')).map(k=>[k,body.funnel[k]]))
+    } : undefined,
   };
   if (!/^(TEST-)?EDU-[A-F0-9-]{36}$/.test(data.submission_id)) return json(res, 400, {ok:false,error:"invalid_submission_id"});
   if (!COURSES.has(data.course) || !data.name || !/^01[016789]\d{7,8}$/.test(data.phone) || !data.region || !data.privacy_consent || !(data.course==='matganda'?["있음","없음",""]:["있음","없음"]).includes(data.sns_experience) || body.website) return json(res,400,{ok:false,error:"invalid_fields"});

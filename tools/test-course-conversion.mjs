@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import crypto from 'node:crypto';
 import handler from '../api/course-application.js';
 const utm='utm_source=meta&utm_medium=paid_social&utm_campaign=matganda_daegu_20261221&utm_content=video01';
 const storage=new Map(),ctx={URL,URLSearchParams,Date,window:{},location:{pathname:'/creator-course.html',search:'?'+utm,origin:'https://www.matgamsa.com'},sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},document:{querySelectorAll:()=>[]},fetch:async()=>({})};
+Object.assign(ctx,{crypto,navigator:{onLine:true},localStorage:{getItem:()=>null,setItem:()=>{},removeItem:()=>{}},addEventListener:()=>{},setInterval:()=>{}});
+ctx.document.addEventListener=()=>{};
 vm.runInNewContext(fs.readFileSync('education/course-attribution.js','utf8'),ctx);
 assert.equal(ctx.window.CourseAttribution.origin('matganda'),'/application.html?course=matganda&'+utm);
 assert.ok(ctx.window.CourseAttribution.origin('matganda').length<=160,'Existing sheet storage limit');

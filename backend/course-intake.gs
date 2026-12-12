@@ -3,7 +3,7 @@ const COURSE_SHEET_ID = '1sWG6cYRfiMtOyHen7HQKeW68dgxOi8X-zYiyn33ktzI';
 function courseJson_(value) { return ContentService.createTextOutput(JSON.stringify(value)).setMimeType(ContentService.MimeType.JSON); }
 function courseText_(v,n) { var s=String(v||'').trim().replace(/[\u0000-\u001f\u007f]/g,'').slice(0,n);return /^[=+@-]/.test(s)?"'"+s:s; }
 function doGet() { return courseJson_({ok:true,service:'matgamsa-course-intake',version:'20261211-reservation'}); }
-function doPost(e) {
+function courseIntakePost_(e) {
   var lock;
   try {
     var b=JSON.parse(e&&e.postData&&e.postData.contents||'{}');
