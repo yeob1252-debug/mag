@@ -1,0 +1,40 @@
+/* Matganda ad → lesson → reservation. Live course styling stays unchanged. */
+.food-detail .hero{padding:48px 0 44px}
+.food-detail .hero .ad-hook{font-size:clamp(38px,5.5vw,64px);line-height:1.15;letter-spacing:-.045em;max-width:950px}
+.food-detail .hero .hook-question{font-size:clamp(23px,2.5vw,30px);margin:22px 0 10px;font-weight:750}
+.food-detail .hero .intro{font-size:20px;line-height:1.6;margin:0}
+.food-detail .hero .course-facts{margin:22px 0;gap:8px}
+.food-detail .hero .actions{margin:0;gap:16px;align-items:center}
+.hero-curriculum-link{font-size:16px;font-weight:650;text-decoration:underline;text-underline-offset:5px;padding:12px 0}
+.hero-reserve-note{font-size:16px;line-height:1.6;margin:16px 0 10px;color:#45534f}
+.food-detail .hero .hook-conditions{font-size:14px;line-height:1.6;color:#59665f;margin:0;max-width:660px}
+.course-change>summary{display:none}
+.matganda-application .application-layout{display:block;max-width:760px;padding-top:28px}
+.matganda-application .apply-story{display:none}
+.matganda-application .apply-panel{padding:32px}
+#quickApplyIntro h1{font-size:clamp(30px,5vw,42px);line-height:1.18;margin:12px 0 18px}
+#quickApplyIntro>p{font-size:17px;line-height:1.65;margin:12px 0}
+#quickApplyIntro .quick-apply-note{font-size:15px;color:#59665f;padding-bottom:20px;border-bottom:1px solid #dbe4dd}
+.matganda-application .course-change{margin:16px 0 24px}
+.matganda-application .course-change>summary{display:list-item;cursor:pointer;font-size:15px;color:#59665f;min-height:30px}
+.matganda-application .course-options{margin-top:20px}
+.matganda-application .apply-fields{gap:18px}
+.matganda-application #applicationReceipt{scroll-margin-top:24px}
+@media(max-width:768px){
+ .food-detail .hero{padding:24px 0 32px}
+ .food-detail .hero .ad-hook{font-size:clamp(35px,8.8vw,48px)}
+ .food-detail .hero .eyebrow{font-size:14px;margin-bottom:16px}
+ .food-detail .hero .hook-question{font-size:23px;margin-top:20px}
+ .food-detail .hero .intro{font-size:17px}
+ .food-detail .hero .course-facts{margin:18px 0}
+ .food-detail .hero .course-facts span{font-size:14px}
+ .food-detail .hero .actions{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+ .food-detail .hero .actions .button{min-height:54px;font-size:18px;width:100%}
+ .hero-curriculum-link{text-align:center;font-size:15px}
+ .hero-reserve-note{font-size:15px;margin:10px 0}
+ .matganda-application .application-layout{padding-top:16px;width:100%;padding-inline:16px}
+ .matganda-application .apply-panel{padding:24px 20px}
+ .matganda-application .apply-fields{grid-template-columns:1fr}
+ .matganda-application #quickApplyIntro .eyebrow{font-size:14px}
+ .matganda-application .header nav a[href*="live-course"]{display:none}
+}

@@ -40,8 +40,17 @@ function text(value, max) {
 }
 
 function attribution(value, max) {
-  const cleaned = text(value, max);
-  return cleaned.includes("@") ? "" : cleaned;
+  try {
+    const u=new URL(String(value||''),'https://www.matgamsa.com');
+    if(u.pathname!=='/application.html')return '';
+    const q=new URLSearchParams();
+    for(const k of ['course','utm_source','utm_medium','utm_campaign','utm_content','utm_term']) {
+      const v=u.searchParams.get(k)||'';
+      if(/^[a-zA-Z0-9_.-]{1,100}$/.test(v))q.set(k,v);
+    }
+    if(u.searchParams.get('landing')==='/creator-course.html')q.set('landing','/creator-course.html');
+    return ('/application.html?'+q).slice(0,max);
+  }catch(_){return '';}
 }
 
 function readBody(req) {
@@ -100,10 +109,10 @@ export default async function handler(req, res) {
     introduction: text(body.introduction, 500), sns_experience: text(body.sns_experience, 20),
     channel_url: text(body.channel_url, 300), motivation: text(body.motivation, 700),
     privacy_consent: body.privacy_consent === true,
-    origin_page: attribution(body.origin_page, 160),
+    origin_page: attribution(body.origin_page, 1200),
   };
   if (!/^(TEST-)?EDU-[A-F0-9-]{36}$/.test(data.submission_id)) return json(res, 400, {ok:false,error:"invalid_submission_id"});
-  if (!COURSES.has(data.course) || !data.name || !/^01[016789]\d{7,8}$/.test(data.phone) || !data.region || !data.privacy_consent || !["있음","없음"].includes(data.sns_experience) || body.website) return json(res,400,{ok:false,error:"invalid_fields"});
+  if (!COURSES.has(data.course) || !data.name || !/^01[016789]\d{7,8}$/.test(data.phone) || !data.region || !data.privacy_consent || !(data.course==='matganda'?["있음","없음",""]:["있음","없음"]).includes(data.sns_experience) || body.website) return json(res,400,{ok:false,error:"invalid_fields"});
 
   try {
     const controller = new AbortController();
@@ -117,6 +126,7 @@ export default async function handler(req, res) {
     clearTimeout(timeout);
     const result = await response.json();
     if (!response.ok || !result.ok || !result.stored || result.submissionId !== data.submission_id || !result.rowNumber || !result.reservationNumber) throw new Error("sheet_or_alert_ack_failed");
+    console.info('COURSE_RESERVATION_STORED', JSON.stringify({course:data.course,source:data.origin_page,test:data.submission_id.startsWith('TEST-'),replay:Boolean(result.replay)}));
     return json(res, 200, { ok: true, stored: true, alertSent: Boolean(result.alertSent), submissionId: result.submissionId, replay: Boolean(result.replay), reservationNumber: result.reservationNumber, reservationStatus: result.reservationStatus, courseDate: result.courseDate });
   } catch (_) {
     return json(res, 502, { ok: false, error: "sheet_unavailable" });
