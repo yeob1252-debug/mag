@@ -33,4 +33,12 @@ assert.equal(sheets['맛간다_날짜별'].cells[1][1],0,'non-ad excluded');
 send('landing_view',{session_id:base.session_id.replace(/1$/,'3'),started_at:Date.now()-86400000});
 assert.equal(sheets['맛간다_날짜별'].cells.length,3,'daily cohorts retained');
 assert.equal(lock,false);
+// Match native Sheets automatic date conversion, including mixed string/Date rows.
+const raw=sheets['유입_누적기록'];
+raw.cells.slice(1).forEach((r,i)=>{if(i%2===0)r[1]=new Date(r[1]+'T00:00:00+09:00');});
+ctx.refreshCourseFunnel_(book,raw);
+const daily=sheets['맛간다_날짜별'].cells.slice(1).filter(r=>r[0]);
+assert.equal(daily.length,2,'same KST date is one row, not Date.toString plus ISO');
+daily.forEach(r=>assert.match(r[0],/^\d{4}-\d{2}-\d{2}$/));
+assert.equal(ctx.funnelDateKst_(new Date('2026-12-12T15:05:00Z')),'2026-12-13','KST midnight boundary');
 console.log('PASS: durable rows, stage dedup, cohort date, drop-offs, whole-session test exclusion, ad-only filter, receipt verification, booking untouched');

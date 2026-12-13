@@ -62,10 +62,18 @@ function saveCourseFunnel_(d) {
     return {ok:true,stored:true,replay:!!found};
   } finally {lock.releaseLock();}
 }
+function funnelDateKst_(value) {
+  // Sheets may return a Date even when appendRow received an ISO date string.
+  if(Object.prototype.toString.call(value)==='[object Date]'&&!isNaN(value.getTime()))
+    return Utilities.formatDate(value,'Asia/Seoul','yyyy-MM-dd');
+  var text=String(value||'').trim();
+  return /^\d{4}-\d{2}-\d{2}$/.test(text)?text:'';
+}
 function refreshCourseFunnel_(book,raw) {
   var rows=raw.getLastRow()>1?raw.getRange(2,1,raw.getLastRow()-1,12).getValues():[], sessions={};
   rows.forEach(function(r){
-    var key=r[2]+'|'+r[4],v=sessions[key]||(sessions[key]={date:r[1],course:r[4],source:r[5],medium:r[6],campaign:r[7],test:false,stages:{}});
+    var date=funnelDateKst_(r[1]);if(!date)return;
+    var key=r[2]+'|'+r[4],v=sessions[key]||(sessions[key]={date:date,course:r[4],source:r[5],medium:r[6],campaign:r[7],test:false,stages:{}});
     v.test=v.test||r[10]===true||r[10]==='TRUE';v.stages[r[3]]=true;
   });
   var days={};
@@ -84,6 +92,7 @@ function refreshCourseFunnel_(book,raw) {
   var output=Object.keys(days).sort().map(function(date){var a=days[date];return [date,a[0],a[1],a[2],a[3],a[0]-a[1],a[1]-a[2],a[2]-a[3],a[0]?a[3]/a[0]:0,a[4],a[5]];});
   // Only the derived report is rebuilt; raw event rows are never deleted.
   if(s.getLastRow()>1)s.getRange(2,1,s.getLastRow()-1,headers.length).clearContent();
+  s.getRange(2,1,output.length,1).setNumberFormat('@');
   s.getRange(2,1,output.length,headers.length).setValues(output);
   s.getRange(2,9,output.length,1).setNumberFormat('0.0%');
   s.getRange(1,1).setNote('한국시간 첫 방문일 기준 · 익명 방문ID별 단계 중복 제거 · meta/paid_social/matganda_ 캠페인만 · 테스트 방문 전체 제외 · 24시간 방문 세션 · 이탈은 다음 단계 미도달(이후 진행 시 갱신) · 실제 인원/결제 수와 다름 · 2026-12-12 연결 이후 수집 · 차단/오프라인 영구 종료는 누락 가능');
